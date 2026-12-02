@@ -22,7 +22,16 @@ git clone https://github.com/cgoubert14000/my.git iptv-panel && cd iptv-panel
 docker compose up -d --build
 ```
 
-### Sans Docker (Python 3.10+)
+### Sur Windows (le plus simple pour tester)
+
+1. Installe **Python** depuis https://www.python.org/downloads/ (coche **« Add python.exe to PATH »**).
+2. Télécharge le code : https://github.com/cgoubert14000/my/archive/refs/heads/arena/9e4bdb6a-my.zip et dézippe-le.
+3. Double-clique sur **`start.bat`** → le panel s'ouvre sur http://localhost:8080/admin.
+
+Pour tester depuis ton téléphone / ta TV sur le même Wi-Fi : utilise l'IP locale du PC
+(commande `ipconfig`, ex. `http://192.168.1.20:8080`) et autorise Python dans le pare-feu Windows.
+
+### Sans Docker sur Linux / macOS (Python 3.10+)
 
 ```bash
 ./start.sh            # ou PORT=9000 ./start.sh
