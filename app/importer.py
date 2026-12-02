@@ -33,10 +33,11 @@ class Jobs:
         self.progress = ""
         self.started = None
         self.log = collections.deque(maxlen=200)
+        self.queued = []
 
     def state(self):
         return {"running": self.current, "progress": self.progress, "started": self.started,
-                "log": list(self.log)[-60:]}
+                "queued": list(self.queued), "log": list(self.log)[-60:]}
 
     def write(self, msg):
         line = time.strftime("%H:%M:%S ") + msg
@@ -44,9 +45,9 @@ class Jobs:
         self.log.append(line)
 
     async def run(self, name, coro_fn, *args):
-        if self.lock.locked():
-            raise RuntimeError(f"Tâche déjà en cours : {self.current}")
+        self.queued.append(name)
         async with self.lock:
+            self.queued.remove(name)
             self.current, self.started, self.progress = name, int(time.time()), ""
             self.write(f"▶ {name}")
             try:
@@ -62,10 +63,16 @@ class Jobs:
 JOBS = Jobs()
 
 
+_tasks = set()
+
+
 def start_job(name, coro_fn, *args):
-    if JOBS.lock.locked():
-        raise RuntimeError(f"Tâche déjà en cours : {JOBS.current}")
-    asyncio.get_event_loop().create_task(JOBS.run(name, coro_fn, *args))
+    """Queue a background job (jobs run one after the other)."""
+    if name == JOBS.current or name in JOBS.queued:
+        return
+    task = asyncio.get_event_loop().create_task(JOBS.run(name, coro_fn, *args))
+    _tasks.add(task)
+    task.add_done_callback(_tasks.discard)
 
 
 def client(timeout=120):
@@ -106,9 +113,9 @@ class Upserter:
         conn.execute("UPDATE series SET seen = 0 WHERE source_id = ?", (sid,))
         conn.execute("UPDATE episodes SET seen = 0 WHERE series_id IN (SELECT id FROM series WHERE source_id = ?)",
                      (sid,))
-        # URLs already provided by other sources -> skip duplicates
-        self.other_urls = {r[0] for r in conn.execute(
-            "SELECT url FROM streams WHERE source_id != ? AND type = 'live'", (sid,))}
+        # same URL already provided by another source in the same category -> skip duplicate
+        self.other_urls = {(r[0], r[1]) for r in conn.execute(
+            "SELECT url, category_id FROM streams WHERE source_id != ? AND type = 'live'", (sid,))}
 
     def cat(self, ctype, group):
         prefix = self.src.get("category_prefix") or ""
@@ -123,9 +130,9 @@ class Upserter:
 
     def stream(self, stype, name, url, group="", logo="", epg_id="", container="", ua="", ref="",
                plot="", year=""):
-        if stype == "live" and url in self.other_urls:
-            return
         cid = self.cat(stype, group)
+        if stype == "live" and (url, cid) in self.other_urls:
+            return
         self.conn.execute(
             """INSERT INTO streams(source_id, type, name, url, logo, epg_id, category_id, container, user_agent,
                                    referrer, plot, year, added, seen)
@@ -369,7 +376,82 @@ async def import_local(source):
     return up.count
 
 
-IMPORTERS = {"m3u": import_m3u, "archive_movies": import_archive_movies,
+MJH_SERVICES = {
+    # service: (stream prefix on jmp2.uk, label)
+    "PlutoTV": ("plu", "Pluto TV"),
+    "SamsungTVPlus": ("sam", "Samsung TV Plus"),
+    "Plex": ("plex", "Plex"),
+    "Roku": ("rok", "Roku"),
+}
+REGION_NAMES = {"fr": "France", "us": "USA", "gb": "UK", "ca": "Canada", "de": "Allemagne", "es": "Espagne",
+                "it": "Italie", "br": "Brésil", "mx": "Mexique", "ar": "Argentine", "cl": "Chili", "at": "Autriche",
+                "ch": "Suisse", "no": "Norvège", "se": "Suède", "dk": "Danemark", "in": "Inde", "kr": "Corée",
+                "au": "Australie", "nz": "Nouvelle-Zélande"}
+
+
+async def import_mjh(source):
+    """url format: "<Service>|<region or all>" e.g. "PlutoTV|fr"."""
+    service, _, region = source["url"].partition("|")
+    region = (region or "all").lower()
+    prefix, _label = MJH_SERVICES[service]
+    urls = [f"https://github.com/matthuisman/i.mjh.nz/raw/master/{service}/.channels.json.gz",
+            f"https://i.mjh.nz/{service}/.channels.json.gz"]
+    data, last_err = None, None
+    async with client(120) as c:
+        for u in urls:
+            try:
+                r = await c.get(u)
+                r.raise_for_status()
+                raw = r.content
+                data = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
+                break
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+    if data is None:
+        raise RuntimeError(f"impossible de télécharger la liste {service} : {last_err}")
+
+    entries = []  # (channel_id, stream_id, name, logo, group, region_code)
+    if service == "Plex":
+        regions = data.get("regions", {})
+        for cid, ch in data.get("channels", {}).items():
+            for rc in ch.get("regions", []):
+                if region == "all" or rc == region:
+                    entries.append((cid, cid, ch.get("name", cid), ch.get("logo", ""), ch.get("genre", ""), rc))
+                    if region != "all":
+                        break
+    elif "regions" in data:
+        regions = data["regions"]
+        for rc, rdata in regions.items():
+            if region != "all" and rc != region:
+                continue
+            for cid, ch in rdata.get("channels", {}).items():
+                entries.append((cid, cid, ch.get("name", cid), ch.get("logo", ""), ch.get("group", ""), rc))
+    else:
+        for cid, ch in data.get("channels", {}).items():
+            groups = ch.get("groups") or []
+            entries.append((cid, cid, ch.get("name", cid), ch.get("logo", ""),
+                            groups[0] if groups else ch.get("group", ""), "us"))
+    if not entries:
+        raise ValueError(f"aucune chaîne pour la région « {region} »")
+    with db.tx() as conn:
+        up = Upserter(conn, source)
+        seen = set()
+        for cid, sid, name, logo, group, rc in entries:
+            url = f"https://jmp2.uk/{prefix}-{sid}.m3u8"
+            if (url, rc) in seen:
+                continue
+            seen.add((url, rc))
+            if region == "all":
+                grp = REGION_NAMES.get(rc, rc.upper()) + (f" - {group}" if group else "")
+            else:
+                grp = group
+            up.stream("live", name, url if region != "all" else f"{url}#{rc}", group=grp, logo=logo, epg_id=cid,
+                      container="m3u8")
+        up.finish()
+    return up.count
+
+
+IMPORTERS = {"mjh": import_mjh, "m3u": import_m3u, "archive_movies": import_archive_movies,
              "archive_series": import_archive_series, "local": import_local}
 
 

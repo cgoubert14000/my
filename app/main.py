@@ -53,6 +53,18 @@ if not db.get_setting("admin_user"):
     db.set_setting("admin_password_hash", hash_pw(os.environ.get("ADMIN_PASSWORD", "admin")))
 
 
+def _sync_presets():
+    """Keep sources created from the catalogue in sync with the latest preset definitions."""
+    for p in PRESETS:
+        db.run("""UPDATE sources SET type = ?, url = ?, kind = ?, epg_url = ?, max_items = ?
+                  WHERE preset_key = ? AND type != 'local'""",
+               (p["type"], p["url"], p.get("kind", "auto"), p.get("epg_url", ""), int(p.get("max_items") or 0),
+                p["key"]))
+
+
+_sync_presets()
+
+
 @asynccontextmanager
 async def lifespan(_app):
     xtream.setup(SECRET)

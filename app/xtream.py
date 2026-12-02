@@ -362,7 +362,7 @@ async def _resolve(kind: str, item_id: int):
     """Return (url, user_agent, referrer) for a playable item or None."""
     if kind == "e":
         e = db.q1("SELECT url FROM episodes WHERE id = ?", (item_id,))
-        return (e["url"], "", "") if e else None
+        return (e["url"].split("#", 1)[0], "", "") if e else None
     s = db.q1("SELECT url, user_agent, referrer FROM streams WHERE id = ?", (item_id,))
     if not s:
         return None
@@ -377,6 +377,8 @@ async def _resolve(kind: str, item_id: int):
             if not url:
                 return None
             _archive_cache[ident] = (url, time.time() + 6 * 3600)
+    if url.startswith(("http://", "https://")) and "#" in url:
+        url = url.split("#", 1)[0]
     return url, s["user_agent"], s["referrer"]
 
 

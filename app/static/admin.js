@@ -60,7 +60,7 @@ async function pollJobs() {
     const j = await api("/api/jobs");
     const box = $("#jobBox");
     if (j.running) {
-      box.innerHTML = `<span class="spin">⏳</span> <b>${esc(j.running)}</b><br><span class="muted">${esc(j.progress || "")}</span>`;
+      box.innerHTML = `<span class="spin">⏳</span> <b>${esc(j.running)}</b><br><span class="muted">${esc(j.progress || "")}</span>${j.queued?.length ? `<br><span class="muted">+ ${j.queued.length} en attente</span>` : ""}`;
       box.classList.remove("hidden");
     } else box.classList.add("hidden");
     $("#jobLog").textContent = j.log.join("\n") || "Aucune tâche récente.";

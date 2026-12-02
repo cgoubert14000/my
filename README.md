@@ -59,7 +59,7 @@ Ouvre ensuite **http://IP-DU-SERVEUR:8080/admin**. Identifiants par défaut : `a
 |---|---|---|
 | TV en direct | iptv-org — monde entier (≈ 10 000+ chaînes), France, langue française | [iptv-org/iptv](https://github.com/iptv-org/iptv) |
 | TV en direct | Free-TV — chaînes free-to-air | [Free-TV/IPTV](https://github.com/Free-TV/IPTV) |
-| TV gratuite (FAST) | Pluto TV, Samsung TV Plus, Plex Live TV, Roku Channel (+ EPG) | [matthuisman/i.mjh.nz](https://github.com/matthuisman/i.mjh.nz) |
+| TV gratuite (FAST) | Pluto TV (≈ 3 100), Samsung TV Plus (≈ 2 700), Plex (≈ 2 900), Roku (≈ 250) + EPG | [matthuisman/i.mjh.nz](https://github.com/matthuisman/i.mjh.nz) (flux via jmp2.uk) |
 | Films | Internet Archive : Feature Films, Film Noir, SF & Horreur, Comédies, Muets, Dessins animés, Films VF | [archive.org](https://archive.org/details/feature_films) |
 | Séries | Internet Archive : séries TV classiques | [archive.org](https://archive.org/details/classic_tv) |
 | Perso | Dossier local `MEDIA_DIR` (films/ et series/) | — |
