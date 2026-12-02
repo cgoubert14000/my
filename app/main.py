@@ -142,7 +142,7 @@ async def stats(request: Request):
         "connections": one("SELECT COUNT(*) n FROM connections WHERE last_seen > ?", (db.now() - window,)),
         "last_full_refresh": int(db.get_setting("last_full_refresh", "0") or 0),
         "epg_ready": os.path.exists(importer.EPG_FILE),
-        "base_url": xtream.base_url(request),
+        "base_url": xtream.display_base_url(request),
         "job": importer.JOBS.state(),
     }
 
@@ -358,6 +358,48 @@ def _rand(n, alphabet=string.ascii_lowercase + string.digits):
     return "".join(secrets.choice(alphabet) for _ in range(n))
 
 
+# --------------------------------------------------------------------------- admin test player
+def _admin_link(ref_id, absolute):
+    from urllib.parse import quote
+    return f"/api/play-seg/{ref_id}/{xtream.sign('admin|' + ref_id + '|' + absolute)}?u={quote(absolute, safe='')}"
+
+
+@app.get("/api/play/{kind}/{item_id}", dependencies=[Depends(admin)])
+async def admin_play(request: Request, kind: str, item_id: int):
+    """Play a stream inside the admin (always proxied: same origin, no CORS problem)."""
+    if kind not in ("l", "m", "e"):
+        raise HTTPException(404)
+    target = await xtream._resolve(kind, item_id)
+    if not target:
+        raise HTTPException(404, "Flux introuvable")
+    url, ua, ref = target
+    if url.startswith("file://"):
+        path = url[7:]
+        if not xtream._local_allowed(path) or not os.path.isfile(path):
+            raise HTTPException(404)
+        return FileResponse(path)
+    ref_id = f"{kind}{item_id}"
+    return await xtream.proxy(request, None, ref_id, url, ua, ref, link=lambda a: _admin_link(ref_id, a))
+
+
+@app.get("/api/play-seg/{ref_id}/{sig}", dependencies=[Depends(admin)])
+async def admin_play_seg(request: Request, ref_id: str, sig: str, u: str = ""):
+    if not hmac.compare_digest(xtream.sign(f"admin|{ref_id}|{u}"), sig):
+        raise HTTPException(403, "Signature invalide")
+    ua = ref = ""
+    if ref_id[:1] in ("l", "m") and ref_id[1:].isdigit():
+        s = db.q1("SELECT user_agent, referrer FROM streams WHERE id = ?", (int(ref_id[1:]),))
+        if s:
+            ua, ref = s["user_agent"], s["referrer"]
+    return await xtream.proxy(request, None, ref_id, u, ua, ref, link=lambda a: _admin_link(ref_id, a))
+
+
+@app.get("/api/series/{series_id}/episodes", dependencies=[Depends(admin)])
+async def admin_series_episodes(series_id: int):
+    info = await xtream.series_info(series_id)
+    return [e for season in info["episodes"].values() for e in season]
+
+
 def _user_out(u, base):
     window = int(db.get_setting("connection_window", "90") or 90)
     u = dict(u)
@@ -371,7 +413,7 @@ def _user_out(u, base):
 
 @app.get("/api/users", dependencies=[Depends(admin)])
 async def list_users(request: Request):
-    base = xtream.base_url(request)
+    base = xtream.display_base_url(request)
     return [_user_out(u, base) for u in db.q("SELECT * FROM users ORDER BY id DESC")]
 
 
@@ -402,7 +444,7 @@ async def create_user(request: Request, body: dict):
                  (username, password, _exp_from(body), int(body.get("max_connections") or 1),
                   1 if body.get("is_trial") else 0, int(body.get("allow_live", 1)), int(body.get("allow_movie", 1)),
                   int(body.get("allow_series", 1)), body.get("notes", ""), db.now()))
-    return _user_out(db.q1("SELECT * FROM users WHERE id = ?", (cur.lastrowid,)), xtream.base_url(request))
+    return _user_out(db.q1("SELECT * FROM users WHERE id = ?", (cur.lastrowid,)), xtream.display_base_url(request))
 
 
 @app.put("/api/users/{uid}", dependencies=[Depends(admin)])
@@ -419,7 +461,7 @@ async def update_user(request: Request, uid: int, body: dict):
         sets["exp_date"] = _exp_from(body, u["exp_date"])
     if sets:
         db.run(f"UPDATE users SET {', '.join(f'{k} = ?' for k in sets)} WHERE id = ?", (*sets.values(), uid))
-    return _user_out(db.q1("SELECT * FROM users WHERE id = ?", (uid,)), xtream.base_url(request))
+    return _user_out(db.q1("SELECT * FROM users WHERE id = ?", (uid,)), xtream.display_base_url(request))
 
 
 @app.delete("/api/users/{uid}", dependencies=[Depends(admin)])

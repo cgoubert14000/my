@@ -44,6 +44,30 @@ def base_url(request: Request) -> str:
     return f"{proto}://{host.split(',')[0].strip()}"
 
 
+def lan_ip() -> str:
+    """Best guess of this machine's local network IP (e.g. 192.168.1.20)."""
+    import socket
+    try:
+        sk = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sk.connect(("8.8.8.8", 80))
+        ip = sk.getsockname()[0]
+        sk.close()
+        return ip
+    except OSError:
+        return ""
+
+
+def display_base_url(request: Request) -> str:
+    """URL to give to clients: replaces localhost by the LAN IP so phones / TVs can reach the panel."""
+    base = base_url(request)
+    parsed = urlparse(base)
+    if parsed.hostname in ("localhost", "127.0.0.1", "0.0.0.0", "::1"):
+        ip = lan_ip()
+        if ip:
+            return f"{parsed.scheme}://{ip}{':' + str(parsed.port) if parsed.port else ''}"
+    return base
+
+
 def client_ip(request: Request) -> str:
     fwd = request.headers.get("x-forwarded-for")
     if fwd:
@@ -425,7 +449,8 @@ def _proxy_link(base, u, ref_id, absolute):
     return f"{base}/proxy/{quote(u['username'])}/{quote(u['password'])}/{ref_id}/{sig}?u={quote(absolute, safe='')}"
 
 
-async def proxy(request: Request, u, ref_id: str, url: str, ua: str = "", ref: str = ""):
+async def proxy(request: Request, u, ref_id: str, url: str, ua: str = "", ref: str = "", link=None):
+    link = link or (lambda absolute: _proxy_link(base_url(request), u, ref_id, absolute))
     headers = {"User-Agent": ua or importer.UA}
     if ref:
         headers["Referer"] = ref
@@ -443,7 +468,6 @@ async def proxy(request: Request, u, ref_id: str, url: str, ua: str = "", ref: s
         body = (await upstream.aread()).decode("utf-8", "ignore")
         await upstream.aclose()
         if body.lstrip().startswith("#EXTM3U"):
-            base = base_url(request)
             out = []
             for line in body.splitlines():
                 s = line.strip()
@@ -451,9 +475,9 @@ async def proxy(request: Request, u, ref_id: str, url: str, ua: str = "", ref: s
                     out.append(line)
                 elif s.startswith("#"):
                     out.append(URI_ATTR_RE.sub(
-                        lambda m: f'URI="{_proxy_link(base, u, ref_id, urljoin(final_url, m.group(1)))}"', line))
+                        lambda m: f'URI="{link(urljoin(final_url, m.group(1)))}"', line))
                 else:
-                    out.append(_proxy_link(base, u, ref_id, urljoin(final_url, s)))
+                    out.append(link(urljoin(final_url, s)))
             return Response("\n".join(out) + "\n", media_type="application/vnd.apple.mpegurl",
                             headers={"Cache-Control": "no-cache"})
         return Response(body, media_type=ctype or "application/octet-stream")

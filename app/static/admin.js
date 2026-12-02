@@ -210,6 +210,54 @@ $("#userForm").addEventListener("submit", act(async (e) => {
   e.target.reset(); await loaders.users(); showCreds(u); toast("✔ Ligne créée");
 }));
 
+/* ---------------------------------------------------------------- test player */
+let hls = null, ts = null;
+function stopPlayer() {
+  if (hls) { hls.destroy(); hls = null; }
+  if (ts) { try { ts.destroy(); } catch (_) {} ts = null; }
+  const v = $("#video"); v.pause(); v.removeAttribute("src"); v.load();
+}
+function openPlayer(title) {
+  stopPlayer();
+  $("#player").classList.remove("hidden");
+  $("#playerTitle").textContent = "▶ " + title;
+}
+function play(kind, id, title, hint) {
+  openPlayer(title);
+  $("#playerMsg").textContent = "Chargement…";
+  const v = $("#video"), src = `/api/play/${kind}/${id}`;
+  const fail = (why) => ($("#playerMsg").textContent = "❌ Ce flux ne fonctionne pas actuellement (" + why + "). Essaie une autre chaîne ou lance la vérification des flux.");
+  v.onplaying = () => ($("#playerMsg").textContent = "✅ Le flux fonctionne.");
+  v.onerror = () => fail("format non lisible par le navigateur ou source hors ligne");
+  const playTs = () => {
+    if (!(window.mpegts && mpegts.isSupported())) return fail("format non supporté");
+    ts = mpegts.createPlayer({ type: "mpegts", isLive: true, url: src });
+    ts.on(mpegts.Events.ERROR, (t, d) => fail(d || t));
+    ts.attachMediaElement(v); ts.load(); ts.play();
+  };
+  if (kind !== "l") { v.src = src; return; }
+  if (hint !== "ts" && window.Hls && Hls.isSupported()) {
+    hls = new Hls();
+    hls.on(Hls.Events.ERROR, (_, d) => {
+      if (!d.fatal) return;
+      if (d.details === "manifestParsingError") { hls.destroy(); hls = null; playTs(); } else fail(d.details);
+    });
+    hls.loadSource(src); hls.attachMedia(v);
+  } else if (v.canPlayType("application/vnd.apple.mpegurl") && hint !== "ts") {
+    v.src = src;
+  } else playTs();
+}
+$("#playerClose").onclick = () => { stopPlayer(); $("#player").classList.add("hidden"); $("#episodes").innerHTML = ""; };
+async function openSeries(id, name) {
+  $("#episodes").innerHTML = "";
+  openPlayer(name); $("#playerMsg").textContent = "Chargement des épisodes…";
+  const eps = await api(`/api/series/${id}/episodes`);
+  if (!eps.length) { $("#playerMsg").textContent = "Aucun épisode trouvé pour cette série."; return; }
+  $("#playerMsg").textContent = `${eps.length} épisode(s) — clique pour lire`;
+  $("#episodes").innerHTML = eps.map((e) => `<button class="btn small" data-ep="${e.id}" title="${esc(e.title)}">S${e.season}E${e.episode_num}</button>`).join("");
+  $$("[data-ep]").forEach((b) => (b.onclick = () => play("e", b.dataset.ep, `${name} — ${b.title}`)));
+}
+
 /* ---------------------------------------------------------------- content */
 const cstate = { type: "live", cat: null, page: 1, cats: [] };
 $$(".subtabs button").forEach((b) => (b.onclick = () => {
@@ -240,20 +288,24 @@ async function loadStreams() {
   if (cstate.type === "series") {
     const r = await api(`/api/series?search=${search}&page=${cstate.page}`);
     $("#streamTotal").textContent = `${fmtNum(r.total)} série(s)`;
-    $("#streamsTable").innerHTML = `<tr><th></th><th>Série</th><th>Catégorie</th><th>Épisodes</th><th>Source</th></tr>` + r.items.map((s) => `
+    $("#streamsTable").innerHTML = `<tr><th></th><th>Série</th><th>Catégorie</th><th>Épisodes</th><th>Source</th><th>Tester</th></tr>` + r.items.map((s) => `
       <tr><td>${s.cover ? `<img class="logo" loading="lazy" src="${esc(s.cover)}">` : ""}</td><td>${esc(s.name)} <span class="muted small">${esc(s.year)}</span></td>
-      <td class="small">${esc(s.category)}</td><td>${s.episodes_loaded ? s.episodes : '<span class="muted small">chargés à la 1re ouverture</span>'}</td><td class="small muted">${esc(s.source)}</td></tr>`).join("");
+      <td class="small">${esc(s.category)}</td><td>${s.episodes_loaded ? s.episodes : '<span class="muted small">chargés à la 1re ouverture</span>'}</td><td class="small muted">${esc(s.source)}</td>
+      <td><button class="btn small" data-series="${s.id}" data-name="${esc(s.name)}">▶</button></td></tr>`).join("");
+    $$("[data-series]").forEach((b) => (b.onclick = act(() => openSeries(b.dataset.series, b.dataset.name))));
     return;
   }
   const r = await api(`/api/streams?type=${cstate.type}&search=${search}&page=${cstate.page}&status=${$("#streamStatus").value}${cstate.cat ? "&category_id=" + cstate.cat : ""}`);
   $("#streamTotal").textContent = `${fmtNum(r.total)} élément(s)`;
   const alive = (a) => (a === 1 ? '<span class="pill ok">OK</span>' : a === 0 ? '<span class="pill bad">Mort</span>' : '<span class="pill">?</span>');
-  $("#streamsTable").innerHTML = `<tr><th></th><th>Nom</th><th>Catégorie</th>${cstate.type === "live" ? "<th>État</th>" : ""}<th>Source</th><th>Visible</th></tr>` + r.items.map((s) => `
+  $("#streamsTable").innerHTML = `<tr><th></th><th>Nom</th><th>Catégorie</th>${cstate.type === "live" ? "<th>État</th>" : ""}<th>Source</th><th>Visible</th><th>Tester</th></tr>` + r.items.map((s) => `
     <tr><td>${s.logo ? `<img class="logo" loading="lazy" src="${esc(s.logo)}">` : ""}</td>
     <td>${esc(s.name)}<br><span class="muted small">${esc(s.url).slice(0, 70)}</span></td>
     <td class="small">${esc(s.category)}</td>${cstate.type === "live" ? `<td>${alive(s.alive)}</td>` : ""}
     <td class="small muted">${esc(s.source)}</td>
-    <td><input type="checkbox" data-stream="${s.id}" ${s.enabled ? "checked" : ""}></td></tr>`).join("");
+    <td><input type="checkbox" data-stream="${s.id}" ${s.enabled ? "checked" : ""}></td>
+    <td><button class="btn small" data-play="${s.id}" data-name="${esc(s.name)}" data-c="${esc(s.container)}">▶</button></td></tr>`).join("");
+  $$("[data-play]").forEach((b) => (b.onclick = () => play(cstate.type === "live" ? "l" : "m", b.dataset.play, b.dataset.name, b.dataset.c)));
   $$("[data-stream]").forEach((c) => (c.onchange = act(() => api(`/api/streams/${c.dataset.stream}`, { method: "PUT", body: { enabled: c.checked ? 1 : 0 } }))));
 }
 let searchT;
