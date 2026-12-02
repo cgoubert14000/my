@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel IPTV</title>
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="loginForm" class="card login-card">
+    <div class="brand big">📡 Panel IPTV</div>
+    <label>Utilisateur<input name="username" autocomplete="username" required></label>
+    <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Connexion</button>
+    <p class="muted small">Par défaut : admin / admin (à changer dans Paramètres)</p>
+    <p id="loginErr" class="err"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="side">
+    <div class="brand">📡 <span id="srvName">Panel IPTV</span></div>
+    <nav>
+      <a data-tab="dashboard" class="active">🏠 Tableau de bord</a>
+      <a data-tab="sources">🧩 Sources</a>
+      <a data-tab="users">🔑 Lignes Xtream</a>
+      <a data-tab="content">📺 Contenu</a>
+      <a data-tab="connections">🟢 Connexions</a>
+      <a data-tab="settings">⚙️ Paramètres</a>
+    </nav>
+    <div class="side-foot">
+      <div id="jobBox" class="job hidden"></div>
+      <button class="btn ghost small" id="logoutBtn">Déconnexion</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="warnDefault" class="banner hidden">⚠️ Le mot de passe admin par défaut est toujours actif. Change-le dans <a data-goto="settings">Paramètres</a>.</div>
+
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="tab">
+      <h1>Tableau de bord</h1>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Infos de connexion Xtream</h3>
+          <p class="muted">À saisir dans IPTV Smarters, TiviMate, XCIPTV, OTT Navigator, Kodi (PVR IPTV Simple)…</p>
+          <div class="kv"><span>URL du serveur</span><code id="dashUrl"></code></div>
+          <p class="muted small">Les identifiants se créent dans l'onglet <a data-goto="users">Lignes Xtream</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Actions rapides</h3>
+          <div class="actions">
+            <button class="btn primary" id="qRecommended">⚡ Ajouter les sources recommandées</button>
+            <button class="btn" data-job="refresh-all">🔄 Tout rafraîchir</button>
+            <button class="btn" data-job="check">🩺 Vérifier les flux live</button>
+            <button class="btn" data-job="epg">🗓️ Regénérer l'EPG</button>
+          </div>
+          <pre id="jobLog" class="log"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section id="tab-sources" class="tab hidden">
+      <h1>Sources</h1>
+      <div class="card">
+        <div class="row between">
+          <h3>Catalogue (GitHub &amp; sources libres)</h3>
+          <button class="btn primary" id="addRecommended">⚡ Ajouter toutes les recommandées</button>
+        </div>
+        <div id="presets"></div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <h3>Mes sources</h3>
+          <button class="btn" data-job="refresh-all">🔄 Tout rafraîchir</button>
+        </div>
+        <div class="table-wrap"><table id="sourcesTable"></table></div>
+      </div>
+      <div class="grid2">
+        <form class="card" id="customSource">
+          <h3>Ajouter une playlist M3U / URL</h3>
+          <label>Nom<input name="name" required placeholder="Ma playlist"></label>
+          <label>URL M3U<input name="url" required placeholder="https://…/playlist.m3u"></label>
+          <div class="row">
+            <label>Type de contenu
+              <select name="kind"><option value="auto">Auto (live / films / séries)</option><option value="live">TV en direct</option><option value="movie">Films</option><option value="series">Séries</option></select>
+            </label>
+            <label>Préfixe de catégorie<input name="category_prefix" placeholder="ex: FR | "></label>
+          </div>
+          <label>URL EPG (XMLTV, optionnel)<input name="epg_url" placeholder="https://…/guide.xml.gz"></label>
+          <button class="btn primary">Ajouter et importer</button>
+        </form>
+        <form class="card" id="uploadSource">
+          <h3>Importer un fichier M3U</h3>
+          <label>Nom<input name="name" required placeholder="Mon fichier"></label>
+          <label>Fichier<input name="file" type="file" accept=".m3u,.m3u8,.txt"></label>
+          <label>…ou coller le contenu<textarea name="text" rows="4" placeholder="#EXTM3U&#10;#EXTINF:-1 group-title=&quot;Info&quot;,Ma chaîne&#10;https://…"></textarea></label>
+          <label>Type de contenu
+            <select name="kind"><option value="auto">Auto</option><option value="live">TV en direct</option><option value="movie">Films</option><option value="series">Séries</option></select>
+          </label>
+          <button class="btn primary">Importer</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section id="tab-users" class="tab hidden">
+      <h1>Lignes Xtream</h1>
+      <form class="card" id="userForm">
+        <h3>Créer une ligne</h3>
+        <div class="row wrap">
+          <label>Utilisateur<input name="username" placeholder="auto"></label>
+          <label>Mot de passe<input name="password" placeholder="auto"></label>
+          <label>Durée
+            <select name="duration_days">
+              <option value="1">Test 24 h</option><option value="3">3 jours</option><option value="7">7 jours</option>
+              <option value="30" selected>1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option>
+              <option value="365">12 mois</option><option value="0">Illimité</option>
+            </select>
+          </label>
+          <label>Connexions max<input name="max_connections" type="number" min="1" value="1"></label>
+        </div>
+        <div class="row wrap">
+          <label class="chk"><input type="checkbox" name="allow_live" checked> TV en direct</label>
+          <label class="chk"><input type="checkbox" name="allow_movie" checked> Films</label>
+          <label class="chk"><input type="checkbox" name="allow_series" checked> Séries</label>
+          <label class="chk"><input type="checkbox" name="is_trial"> Essai</label>
+          <label class="grow">Note<input name="notes" placeholder="Client, appareil…"></label>
+        </div>
+        <button class="btn primary">➕ Générer la ligne</button>
+      </form>
+      <div id="newUser" class="card hidden success"></div>
+      <div class="card">
+        <div class="row between"><h3>Lignes</h3><input id="userSearch" placeholder="Rechercher…" class="search"></div>
+        <div class="table-wrap"><table id="usersTable"></table></div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section id="tab-content" class="tab hidden">
+      <h1>Contenu</h1>
+      <div class="subtabs">
+        <button data-ctype="live" class="active">📺 TV en direct</button>
+        <button data-ctype="movie">🎬 Films</button>
+        <button data-ctype="series">🎞️ Séries</button>
+      </div>
+      <div class="grid-content">
+        <div class="card cats">
+          <div class="row between"><h3>Catégories</h3>
+            <span><button class="btn small" id="catAllOn">Tout ✓</button> <button class="btn small" id="catAllOff">Tout ✗</button></span></div>
+          <input id="catSearch" class="search" placeholder="Filtrer…">
+          <ul id="catList"></ul>
+        </div>
+        <div class="card">
+          <div class="row wrap">
+            <input id="streamSearch" class="search grow" placeholder="Rechercher une chaîne, un film, une série…">
+            <select id="streamStatus"><option value="">Tous</option><option value="ok">Fonctionnels</option><option value="dead">Morts</option><option value="untested">Non testés</option></select>
+          </div>
+          <p class="muted small" id="streamTotal"></p>
+          <div class="table-wrap"><table id="streamsTable"></table></div>
+          <div class="row"><button class="btn small" id="prevPage">◀</button><span id="pageNum">1</span><button class="btn small" id="nextPage">▶</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTIONS -->
+    <section id="tab-connections" class="tab hidden">
+      <h1>Connexions actives</h1>
+      <div class="card"><div class="table-wrap"><table id="connTable"></table></div></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab hidden">
+      <h1>Paramètres</h1>
+      <div class="grid2">
+        <form class="card" id="settingsForm">
+          <h3>Serveur</h3>
+          <label>Nom du serveur<input name="server_name"></label>
+          <label>URL publique (laisser vide = automatique)<input name="public_url" placeholder="http://mon-ip:8080"></label>
+          <label>Mode de diffusion
+            <select name="proxy_mode">
+              <option value="auto">Auto — redirection, proxy si la source exige des en-têtes</option>
+              <option value="never">Redirection uniquement (léger)</option>
+              <option value="always">Proxy toujours (masque les sources, plus de bande passante)</option>
+            </select>
+          </label>
+          <label>Masquer les flux morts
+            <select name="hide_dead"><option value="1">Oui</option><option value="0">Non</option></select>
+          </label>
+          <label>Rafraîchissement auto (heures, 0 = désactivé)<input name="refresh_interval_hours" type="number" min="0"></label>
+          <label>EPG manuel (URLs XMLTV séparées par des virgules, prioritaire)<input name="epg_url"></label>
+          <label>Fuseau horaire<input name="timezone"></label>
+          <label>Fenêtre de connexion active (secondes)<input name="connection_window" type="number" min="10"></label>
+          <button class="btn primary">Enregistrer</button>
+          <p class="muted small">Dossier médias locaux : <code id="mediaDir"></code></p>
+        </form>
+        <form class="card" id="adminForm">
+          <h3>Compte administrateur</h3>
+          <label>Utilisateur<input name="username"></label>
+          <label>Mot de passe actuel<input name="current" type="password" required></label>
+          <label>Nouveau mot de passe<input name="password" type="password" required minlength="6"></label>
+          <button class="btn primary">Changer</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/admin.js"></script>
+</body>
+</html>

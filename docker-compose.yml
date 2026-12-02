@@ -1,0 +1,14 @@
+services:
+  panel:
+    build: .
+    container_name: iptv-panel
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=changeme   # utilisé seulement au premier démarrage
+      - TZ=Europe/Paris
+    volumes:
+      - ./data:/data          # base de données, EPG, imports
+      - ./media:/media        # tes films/ et series/ perso (optionnel)
