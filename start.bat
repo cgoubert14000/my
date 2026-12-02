@@ -12,6 +12,6 @@ echo.
 echo  Panel IPTV demarre :  http://localhost:8080/admin   (admin / admin)
 echo  Ferme cette fenetre pour arreter le panel.
 echo.
-start "" http://localhost:8080/admin
-.venv\Scripts\python -m uvicorn app.main:app --host 0.0.0.0 --port 8080 --proxy-headers --forwarded-allow-ips *
+set OPEN_BROWSER=1
+.venv\Scripts\python run.py
 pause
