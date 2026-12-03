@@ -312,12 +312,13 @@ async def player_api(request: Request):
 
 
 # --------------------------------------------------------------------------- get.php (M3U) & xmltv.php
-@router.get("/get.php")
+@router.api_route("/get.php", methods=["GET", "HEAD"])
 async def get_m3u(request: Request, username: str = "", password: str = "", type: str = "m3u_plus",
                   output: str = "ts"):
     u = auth(username, password)
     if not u or user_status(u) != "Active":
-        return PlainTextResponse("Unauthorized", status_code=401)
+        reason = "ligne expiree ou desactivee" if u else "identifiants invalides"
+        return Response(f"#EXTM3U\n# Erreur : {reason}\n", status_code=401, media_type="audio/x-mpegurl")
     base = base_url(request)
     cred = f"{quote(u['username'])}/{quote(u['password'])}"
     ext = "m3u8" if output in ("m3u8", "hls") else "ts"
@@ -361,7 +362,7 @@ async def get_m3u(request: Request, username: str = "", password: str = "", type
                     headers={"Content-Disposition": 'attachment; filename="playlist.m3u"'})
 
 
-@router.get("/xmltv.php")
+@router.api_route("/xmltv.php", methods=["GET", "HEAD"])
 async def xmltv(username: str = "", password: str = ""):
     u = auth(username, password)
     if not u:
