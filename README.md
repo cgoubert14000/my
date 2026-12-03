@@ -53,6 +53,14 @@ Ouvre ensuite **http://IP-DU-SERVEUR:8080/admin**. Identifiants par défaut : `a
 
 > Si le panel est derrière un nom de domaine / reverse-proxy, renseigne l'**URL publique** dans *Paramètres*.
 
+## 🖥️ Tester sur Windows avec ZedTV
+
+[ZedTV](https://github.com/r00tmebaby/ZedTV-IPTV-Player-Recorder-Scraper) est un lecteur IPTV Windows open-source
+compatible Xtream (testé avec ce panel : catégories, chaînes live et films OK — il ne gère pas les séries).
+
+1. Télécharge `ZedTV-IPTV-Player-…-win64.zip` dans les [Releases](https://github.com/r00tmebaby/ZedTV-IPTV-Player-Recorder-Scraper/releases/latest), dézippe, lance l'exe.
+2. Ajoute un compte **Xtream** : serveur `http://localhost:8080` (ou l'IP du PC), utilisateur et mot de passe d'une ligne du panel.
+
 ## 🧩 Sources intégrées
 
 | Catégorie | Source | Dépôt |
