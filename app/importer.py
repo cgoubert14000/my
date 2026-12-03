@@ -492,6 +492,53 @@ async def refresh_one(source_id):
 
 
 # --------------------------------------------------------------------------- stream checker
+async def _read_some(c, url, headers, limit=2048):
+    """GET url and return (final_url, first bytes, content-type) or None."""
+    async with c.stream("GET", url, headers=headers) as r:
+        if r.status_code >= 400:
+            return None
+        buf = b""
+        async for chunk in r.aiter_bytes():
+            buf += chunk
+            if len(buf) >= limit:
+                break
+        return str(r.url), buf, r.headers.get("content-type", "").lower()
+
+
+def _first_uri(text):
+    for line in text.splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            return line
+    return None
+
+
+async def probe_stream(c, url, headers):
+    """Return True only if the stream really delivers video data.
+
+    For HLS playlists: follow master -> variant -> first media segment (like a real player would)."""
+    from urllib.parse import urljoin
+    res = await _read_some(c, url, headers, limit=65536)
+    for _depth in range(3):
+        if not res:
+            return False
+        final, buf, ctype = res
+        head = buf.lstrip()[:7]
+        if head != b"#EXTM3U":
+            return len(buf) > 0 and not buf.lstrip()[:1] in (b"<", b"{")  # raw TS / mp4 / etc.
+        text = buf.decode("utf-8", "ignore")
+        uri = _first_uri(text)
+        if not uri:
+            return False
+        nxt = urljoin(final, uri)
+        if "#EXT-X-STREAM-INF" in text:
+            res = await _read_some(c, nxt, headers, limit=65536)   # variant playlist
+            continue
+        seg = await _read_some(c, nxt, headers, limit=1024)        # first media segment
+        return bool(seg and seg[1])
+    return False
+
+
 async def check_streams(only_untested=False):
     where = "type = 'live'" + (" AND alive IS NULL" if only_untested else "")
     rows = db.q(f"SELECT id, url, user_agent, referrer FROM streams WHERE {where}")
@@ -504,18 +551,14 @@ async def check_streams(only_untested=False):
         async def probe(row):
             nonlocal done, ok
             alive = 0
-            if row["url"].startswith(("http://", "https://")):
+            url = row["url"].split("#", 1)[0]
+            if url.startswith(("http://", "https://")):
                 headers = {"User-Agent": row["user_agent"] or UA}
                 if row["referrer"]:
                     headers["Referer"] = row["referrer"]
                 async with sem:
                     try:
-                        async with c.stream("GET", row["url"], headers=headers) as r:
-                            if r.status_code < 400:
-                                async for chunk in r.aiter_bytes():
-                                    if chunk:
-                                        alive = 1
-                                        break
+                        alive = 1 if await asyncio.wait_for(probe_stream(c, url, headers), 25) else 0
                     except Exception:  # noqa: BLE001
                         alive = 0
             else:

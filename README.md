@@ -9,7 +9,7 @@ IPTV Smarters, TiviMate, XCIPTV, OTT Navigator, Kodi, VLC (lien M3U)…
 - 🎞️ **Séries** : séries TV classiques du domaine public (Internet Archive) + tes propres séries
 - 🗓️ **Guide TV (EPG)** fusionné et filtré automatiquement
 - 🔑 **Lignes Xtream** : durée (test 24 h → illimité), connexions max, accès live/films/séries, prolongation, suspension
-- 🩺 **Vérification des flux** : teste toutes les chaînes et masque les flux morts
+- 🩺 **Vérification des flux** : teste chaque chaîne comme un vrai lecteur (playlist HLS → variante → 1er segment vidéo) et masque les flux morts
 - 🔄 **Rafraîchissement automatique** des sources (toutes les 12 h par défaut)
 - 🛡️ **Proxy HLS intégré** (pour les flux qui exigent un User-Agent / Referer, ou pour masquer les sources)
 
@@ -72,7 +72,7 @@ compatible Xtream (testé avec ce panel : catégories, chaînes live et films OK
 | Séries | Internet Archive : séries TV classiques | [archive.org](https://archive.org/details/classic_tv) |
 | Perso | Dossier local `MEDIA_DIR` (films/ et series/) | — |
 
-Tu peux aussi ajouter **n'importe quelle URL M3U** ou **importer un fichier M3U**. Le classement est automatique :
+Tu peux aussi ajouter **n'importe quelle URL M3U** ou **importer un fichier M3U** (le format TXT `Catégorie,#genre#` / `Nom,URL`, utilisé par exemple par [iptv-api](https://github.com/Guovin/iptv-api), est aussi accepté). Le classement est automatique :
 - extension vidéo (`.mp4`, `.mkv`…) → **Film**
 - extension vidéo + `S01E02` / `1x02` dans le nom → **Épisode de série** (regroupé par série et saison)
 - le reste → **Chaîne live**

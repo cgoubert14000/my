@@ -43,7 +43,28 @@ class Playlist:
     epg_urls: list
 
 
+def parse_txt(text: str) -> Playlist:
+    """"TXT" playlist format: lines "Category,#genre#" followed by "Channel name,URL[#URL2...]"."""
+    entries, group = [], ""
+    for raw in text.splitlines():
+        line = raw.strip().lstrip("\ufeff")
+        if not line or line.startswith("#") or "," not in line:
+            continue
+        name, _, value = line.partition(",")
+        value = value.strip()
+        if value == "#genre#":
+            group = name.strip()
+            continue
+        for url in value.split("#"):
+            url = url.split("$", 1)[0].strip()
+            if url.lower().startswith(("http://", "https://", "rtmp://", "rtsp://")):
+                entries.append(Entry(name=name.strip(), url=url, attrs={"group-title": group} if group else {}))
+    return Playlist(entries=entries, epg_urls=[])
+
+
 def parse(text: str) -> Playlist:
+    if "#EXTINF" not in text and "#genre#" in text:
+        return parse_txt(text)
     entries = []
     epg_urls = []
     cur_info = None
