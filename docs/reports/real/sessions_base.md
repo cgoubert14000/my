@@ -1,4 +1,4 @@
-# Sessions de marché réel — base (généré 2026-12-06T00:25:17Z)
+# Sessions de marché réel — base (généré 2026-12-06T00:28:19Z)
 
 Chaque ligne vient du rapport final de la session (`ghost_<chain>_<run>.json`) ; la session en cours vient de `latest_<chain>.json`.
 Aucune transaction n'a été signée : « simulées » = eth_call du contrat sur l'état réel ; « ghost N+1 » = re-simulation au bloc suivant.
@@ -236,8 +236,8 @@ Aucune transaction n'a été signée : « simulées » = eth_call du contrat sur
 | [47482646790](https://github.com/cgoubert14000/my/actions/runs/47482646790) | 2026-12-05T10:57:48+00:00 | 330 | 17291 | 370 / 228 / 11366 | 1201 | 29160 | 146 | 9 / 2 | 9 / 11 | 9009 / 23.8 % | FIABILITÉ INSUFFISANTE |
 | [47512077961](https://github.com/cgoubert14000/my/actions/runs/47512077961) | 2026-12-05T16:42:03+00:00 | 330 | 18042 | 371 / 226 / 11120 | 1284 | 22576 | 476 | 23 / 6 | 15 / 29 | 9038 / 23.9 % | FIABILITÉ INSUFFISANTE |
 | [47543627079](https://github.com/cgoubert14000/my/actions/runs/47543627079) | 2026-12-05T22:30:00+00:00 | 330 | 20972 | 364 / 218 / 11282 | 412 | 39698 | 352 | 13 / 5 | 11 / 18 | 9056 / 23.9 % | FIABILITÉ INSUFFISANTE |
-| [47577344868](https://github.com/cgoubert14000/my/actions/runs/47577344868) | 2026-12-06T00:25:17+00:00 | 101 | 10947 | 370 / 221 / 11466 | 1462 | 20226 | 300 | 9 / 0 | 6 / 6 | 9062 / 24.0 % | FIABILITÉ INSUFFISANTE |
+| [47577344868](https://github.com/cgoubert14000/my/actions/runs/47577344868) | 2026-12-06T00:28:19+00:00 | 104 | 11278 | 370 / 221 / 11466 | 1462 | 20226 | 300 | 9 / 0 | 6 / 6 | 9062 / 24.0 % | FIABILITÉ INSUFFISANTE |
 
-**Totaux** : 74581 min, 3587157 blocs, 171745093 candidats, 196880 à net attendu > 0, 7937 simulations réussies / 5754 échouées, 2226/9077 étiquettes N+1 positives.
+**Totaux** : 74584 min, 3587488 blocs, 171745093 candidats, 196880 à net attendu > 0, 7937 simulations réussies / 5754 échouées, 2226/9077 étiquettes N+1 positives.
 
 Décision de maturité : elle n'est jamais prise sur cette table mais par le moteur (≥ 30 observations par segment, borne inférieure ≥ 75 %) ; tant que le statut est APPRENTISSAGE / FIABILITÉ INSUFFISANTE, aucun passage en réel n'est proposé.
