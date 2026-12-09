@@ -1,12 +1,12 @@
 # Session ghost — Base (chain id 8453)
 
 **Réseau réel** — RPC `base-rpc.publicnode.com` — adresses vérifiées en direct : True
-Généré le 2026-12-09T04:08:14+00:00 ; durée 159.68 min ; blocs 67946667 → 67994556 (15666 vus)
+Généré le 2026-12-09T04:11:19+00:00 ; durée 162.77 min ; blocs 67946667 → 67995478 (15985 vus)
 
 ## Connexion
-- Requêtes RPC : 137553 ; erreurs : 0 ; latence p50/p95 : 100.0/931.5 ms
-- Rafraîchissements d'état : 15666 ; âge des données au dernier bloc : 3.8 s ; changements de frais LP observés (pools à frais dynamiques) : 5499
-- Flux d'événements (WebSocket Swap/Sync) : connecté ; événements appliqués : 23283 ; cycles déclenchés par événement : 6441 ; avance médiane sur le rafraîchissement multicall : 143 ms
+- Requêtes RPC : 140204 ; erreurs : 0 ; latence p50/p95 : 113.6/996.8 ms
+- Rafraîchissements d'état : 15985 ; âge des données au dernier bloc : 5.09 s ; changements de frais LP observés (pools à frais dynamiques) : 5601
+- Flux d'événements (WebSocket Swap/Sync) : connecté ; événements appliqués : 23858 ; cycles déclenchés par événement : 6621 ; avance médiane sur le rafraîchissement multicall : 135 ms
 - Gaz : base fee 0.005000 gwei ; prix ETH (pool le plus profond) : 1,418.45 $
 - Fournisseurs de flash loan : MORPHO 0.0 bps (vérifié=True), BALANCER_V2 0.0 bps (vérifié=True), AAVE_V3 5.0 bps (vérifié=True)
 
@@ -19,72 +19,72 @@ Généré le 2026-12-09T04:08:14+00:00 ; durée 159.68 min ; blocs 67946667 → 
 
 | DEX | Paire | Frais (ppm) | Profondeur ($) | Prix (token1 par token0) | Bloc | Adresse |
 |---|---|---:|---:|---:|---:|---|
-| uniswap_v3 | WETH/USDC | 3000 | 71,691,688 | 1,418.452390 | 67994562 | `0x6c561B446416E1A00E8E93E221854d6eA4171372` |
-| uniswap_v3 | WETH/cbBTC | 500 | 19,231,973 | 0.029962 | 67994562 | `0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1` |
-| uniswap_v3 | WETH/cbBTC | 3000 | 7,280,129 | 0.030035 | 67994562 | `0x8c7080564B5A792A33Ef2FD473fbA6364d5495e5` |
-| aerodrome | WETH/VVV | 3000 | 6,058,072 | 63.076956 | 67994562 | `0x01784ef301D79e4B2DF3a21ad9a536d4cF09A5Ce` |
-| uniswap_v3 | USDC/cbBTC | 500 | 4,423,852 | 0.000021 | 67994562 | `0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef` |
-| uniswap_v3 | WETH/USDC | 500 | 4,020,488 | 1,421.202759 | 67994562 | `0xd0b53D9277642d899DF5C87A3966A349A798F224` |
-| pancakeswap_v3 | WETH/cbBTC | 100 | 2,918,825 | 0.029958 | 67994562 | `0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3` |
-| aerodrome_slipstream | cbBTC/LBTC | 200 | 2,490,647 | 0.999196 | 67994562 | `0xA44D3Bb767d953711EA4Bce8C0F01f4d7D299aF6` |
-| pancakeswap_v3 | WETH/USDC | 100 | 2,461,173 | 1,420.743617 | 67994562 | `0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38` |
-| aerodrome | USDC/AERO | 3000 | 2,292,834 | 3.259876 | 67994562 | `0x6cDcb1C4A4D1C3C6d054b27AC5B77e89eAFb971d` |
-| aerodrome | WETH/KTA | 3000 | 2,133,898 | 41,337.423471 | 67994562 | `0xd9eDC75a3a797Ec92Ca370F19051BAbebfb2edEe` |
-| aerodrome_slipstream | WETH/USDC | 177 | 1,798,489 | 1,420.784938 | 67994562 | `0xb2cc224c1c9feE385f8ad6a55b4d94E92359DC59` |
-| uniswap_v3 | USDC/cbBTC | 3000 | 1,579,860 | 0.000021 | 67994562 | `0xeC558e484cC9f2210714E345298fdc53B253c27D` |
-| aerodrome_slipstream | USDC/ZCHF | 500 | 1,359,231 | 0.856118 | 67994562 | `0x80891885537e20E240987385490017Fc03D9d7Ed` |
-| aerodrome | WETH/FAI | 10000 | 1,322,316 | 1,165,275.185364 | 67994562 | `0x5447F7FE76894d98753A0A6d69B9cb840037c13D` |
-| aerodrome_slipstream | WETH/cbBTC | 2505 | 1,318,162 | 0.030020 | 67994562 | `0x70aCDF2Ad0bf2402C957154f944c19Ef4e1cbAE1` |
-| aerodrome_slipstream | USDC/VELVET | 100 | 1,145,159 | 13.334447 | 67994562 | `0x6b0F53cbD9272D8117e9535FE25371dedF39a1bE` |
-| uniswap_v3 | BNKR/WETH | 10000 | 1,063,926 | 0.000000 | 67994562 | `0xAEC085E5A5CE8d96A7bDd3eB3A62445d4f6CE703` |
-| uniswap_v3 | WETH/VVV | 10000 | 1,040,919 | 62.672547 | 67994562 | `0x1D2bdB7117a5A7D7fE4c1d95681a92e4Df13bB69` |
-| aerodrome | USDC/SEND | 3000 | 1,033,485 | 90.976866 | 67994562 | `0x69bc1d350fE13F499c6AedEd2C5eA9471b2a599A` |
-| uniswap_v3 | USDC/VVV | 3000 | 1,032,670 | 0.044461 | 67994562 | `0x67A11022B7B6ed66f81233F6C8Ed6e48F7826530` |
-| aerodrome_slipstream | USDC/cbBTC | 556 | 1,028,916 | 0.000021 | 67994562 | `0x4e962BB3889Bf030368F56810A9c96B83CB3E778` |
-| uniswap_v2 | WETH/USDC | 3000 | 1,027,852 | 1,418.140641 | 67994562 | `0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C` |
-| uniswap_v3 | CLANKER/WETH | 10000 | 912,761 | 0.005745 | 67994562 | `0xC1a6FBeDAe68E1472DbB91FE29B51F7a0Bd44F97` |
-| aerodrome_slipstream | WETH/ZEN | 1500 | 857,608 | 433.719542 | 67994562 | `0x0392B12a1cEb0cd13af5Ea448CF5586EA609852D` |
-| aerodrome_slipstream | cbBTC/ZEN | 2500 | 810,353 | 14,439.805819 | 67994562 | `0x47f9e291bb766Fc307Ad7BBa4f29f3Eab6A97101` |
-| uniswap_v3 | WETH/AERO | 3000 | 748,849 | 4,623.134888 | 67994562 | `0x3d5D143381916280ff91407FeBEB52f2b60f33Cf` |
-| uniswap_v3 | WETH/doginme | 10000 | 740,766 | 31,596,977.348257 | 67994562 | `0xADE9BcD4b968EE26Bed102dd43A55f6A8c2416df` |
-| pancakeswap_v3 | USDC/cbBTC | 100 | 704,777 | 0.000021 | 67994562 | `0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df` |
-| uniswap_v3 | XDP/USDC | 100 | 693,535 | 0.013176 | 67994562 | `0x2dF380544B88AdB3ad0A94100dcC45fd705aAE2d` |
-| uniswap_v3 | WETH/BRETT | 10000 | 671,006 | 507,243.336922 | 67994562 | `0xBA3F945812a83471d709BCe9C3CA699A19FB46f7` |
-| aerodrome | USDC/NOCK | 3000 | 658,681 | 80.338050 | 67994562 | `0x85f1Aa3a70fEdd1C52705c15BAEd143e675CD626` |
-| uniswap_v3 | WETH/TOSHI | 10000 | 653,756 | 21,426,323.125139 | 67994562 | `0x4b0Aaf3EBb163dd45F663b38b6d93f6093EBC2d3` |
-| uniswap_v3 | DRB/WETH | 10000 | 653,337 | 0.000000 | 67994562 | `0x5116773e18A9C7bB03EBB961b38678E45E238923` |
-| pancakeswap_v3 | QUID/USDC | 100 | 634,706 | 0.036513 | 67994562 | `0x07C4bc0F5fb6Cb069124DF3e1aE0B8fD8148ccC4` |
-| uniswap_v3 | JITOSOL/cbBTC | 100 | 619,686 | 0.001649 | 67994562 | `0xe2B8c33AE97658ceaD06AfD47c7F3857e5851871` |
-| pancakeswap_v3 | ELSA/USDC | 100 | 619,059 | 0.100216 | 67994562 | `0x83f3ACa29Bc79B048B99C56013475570acc97ccF` |
-| aerodrome_slipstream | USDC/SAPIEN | 4530 | 614,941 | 31.215988 | 67994562 | `0x80Cc08712Aa61cE9dc7604F9cE7560A25094B862` |
-| uniswap_v3 | WETH/MORPHO | 3000 | 483,671 | 1,169.858334 | 67994562 | `0x2F42Df4aF5312B492E9d7F7b2110D9c7bf2D9e4F` |
-| aerodrome | WETH/wstETH | 3000 | 479,262 | 0.801173 | 67994562 | `0xA6385c73961dd9C58db2EF0c4EB98cE4B60651e8` |
-| uniswap_v2 | WETH/KEYCAT | 3000 | 468,027 | 4,418,987.137213 | 67994562 | `0x377FeeeD4820B3B28D1ab429509e7A0789824fCA` |
-| uniswap_v3 | TIG/USDC | 10000 | 465,421 | 0.266881 | 67994562 | `0x5280d5E63b416277d0F81FAe54Bb1e0444cAbDAA` |
-| aerodrome | WETH/USDC | 3000 | 453,284 | 1,420.845026 | 67994562 | `0xcDAC0d6c6C59727a65F871236188350531885C43` |
-| uniswap_v3 | FLOCK/USDC | 3000 | 439,155 | 0.024308 | 67994562 | `0x7AF45dfaF2fDEA139B2295f37fFea2E16e6Fd8BA` |
-| aerodrome_slipstream | USDC/USDT | 8 | 435,548 | 1.001914 | 67994562 | `0xa41Bc0AFfbA7Fd420d186b84899d7ab2aC57fcD1` |
-| pancakeswap_v3 | WETH/USDC | 500 | 424,723 | 1,421.233072 | 67994562 | `0xB775272E537cc670C65DC852908aD47015244EaF` |
-| aerodrome_slipstream | WETH/BRETT | 4064 | 423,440 | 509,680.746663 | 67994562 | `0x4e829F8A5213c42535AB84AA40BD4aDCCE9cBa02` |
-| aerodrome | WETH/AERO | 10000 | 404,643 | 4,603.180630 | 67994562 | `0x7f670f78B17dEC44d5Ef68a48740b6f8849cc2e6` |
-| uniswap_v3 | WETH/UNI | 10000 | 353,283 | 369.891541 | 67994562 | `0xAb365f161Dd501473a1ff0D2ef0dCE94E7398839` |
-| uniswap_v3 | WETH/cbZEC | 10000 | 345,927 | 1.887472 | 67994562 | `0x00278697f1264852eF465b6CAC9183639db22AA7` |
-| aerodrome | USDC/MAI (stable) | 3000 | 329,686 | 1.349301 | 67994562 | `0x2a1463CeBE85315224c536AfD389b381B43F3206` |
-| aerodrome_slipstream | AERO/cbBTC | 1025 | 319,206 | 0.000006 | 67994562 | `0xdFe5F275020def30993f042174Fc2D335678b626` |
-| aerodrome | AWE/USDC | 3000 | 312,958 | 0.040726 | 67994562 | `0xcb7f520d18141E36956fE0b3A6Bc3D4F11245521` |
-| uniswap_v3 | USDC/USDT | 100 | 310,723 | 1.002011 | 67994562 | `0xD56da2B74bA826f19015E6B7Dd9Dae1903E85DA1` |
-| aerodrome | WETH/SPX | 10000 | 296,244 | 5,607.852838 | 67994562 | `0xe96a4E9EA3a2C6Db214174738a19Eb7Dbb8A3069` |
-| uniswap_v3 | WETH/DEGEN | 3000 | 285,882 | 2,734,114.777024 | 67994562 | `0xc9034c3E7F58003E6ae0C8438e7c8f4598d5ACAA` |
-| aerodrome_slipstream | WETH/VVV | 2706 | 278,409 | 63.096737 | 67994562 | `0x7eC6C9D993D9832Aa654593f2Dbc21303650Bc6c` |
-| aerodrome | USDC/TALNT | 3000 | 256,987 | 31.216916 | 67994562 | `0x58d93b2276043557425FfCC6f31b5DBc9DDA0862` |
-| aerodrome | DOLA/USDC (stable) | 3000 | 252,765 | 0.700567 | 67994562 | `0xf213F2D02837012dC0236cC105061e121bB03e37` |
-| aerodrome_slipstream | SPS/USDC | 3000 | 252,453 | 0.002813 | 67994562 | `0x726962F81eE8eFdC83266858B5bCf2146713A8Cf` |
+| uniswap_v3 | WETH/USDC | 3000 | 71,688,528 | 1,418.452390 | 67995490 | `0x6c561B446416E1A00E8E93E221854d6eA4171372` |
+| uniswap_v3 | WETH/cbBTC | 500 | 19,232,503 | 0.029955 | 67995490 | `0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1` |
+| uniswap_v3 | WETH/cbBTC | 3000 | 7,280,777 | 0.030031 | 67995490 | `0x8c7080564B5A792A33Ef2FD473fbA6364d5495e5` |
+| aerodrome | WETH/VVV | 3000 | 6,042,056 | 63.411787 | 67995490 | `0x01784ef301D79e4B2DF3a21ad9a536d4cF09A5Ce` |
+| uniswap_v3 | USDC/cbBTC | 500 | 4,424,422 | 0.000021 | 67995490 | `0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef` |
+| uniswap_v3 | WETH/USDC | 500 | 4,026,846 | 1,421.670318 | 67995490 | `0xd0b53D9277642d899DF5C87A3966A349A798F224` |
+| pancakeswap_v3 | WETH/cbBTC | 100 | 2,919,081 | 0.029963 | 67995490 | `0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3` |
+| aerodrome_slipstream | cbBTC/LBTC | 200 | 2,491,164 | 0.999196 | 67995490 | `0xA44D3Bb767d953711EA4Bce8C0F01f4d7D299aF6` |
+| pancakeswap_v3 | WETH/USDC | 100 | 2,461,180 | 1,422.028682 | 67995490 | `0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38` |
+| aerodrome | USDC/AERO | 3000 | 2,293,267 | 3.256521 | 67995490 | `0x6cDcb1C4A4D1C3C6d054b27AC5B77e89eAFb971d` |
+| aerodrome | WETH/KTA | 3000 | 2,133,918 | 41,336.662005 | 67995490 | `0xd9eDC75a3a797Ec92Ca370F19051BAbebfb2edEe` |
+| aerodrome_slipstream | WETH/USDC | 216 | 1,798,492 | 1,422.063920 | 67995490 | `0xb2cc224c1c9feE385f8ad6a55b4d94E92359DC59` |
+| uniswap_v3 | USDC/cbBTC | 3000 | 1,580,092 | 0.000021 | 67995490 | `0xeC558e484cC9f2210714E345298fdc53B253c27D` |
+| aerodrome_slipstream | USDC/ZCHF | 500 | 1,359,231 | 0.856118 | 67995490 | `0x80891885537e20E240987385490017Fc03D9d7Ed` |
+| aerodrome | WETH/FAI | 10000 | 1,322,316 | 1,165,275.185364 | 67995490 | `0x5447F7FE76894d98753A0A6d69B9cb840037c13D` |
+| aerodrome_slipstream | WETH/cbBTC | 2510 | 1,318,273 | 0.030016 | 67995490 | `0x70aCDF2Ad0bf2402C957154f944c19Ef4e1cbAE1` |
+| aerodrome_slipstream | USDC/VELVET | 100 | 1,146,124 | 13.307017 | 67995490 | `0x6b0F53cbD9272D8117e9535FE25371dedF39a1bE` |
+| uniswap_v3 | BNKR/WETH | 10000 | 1,063,926 | 0.000000 | 67995490 | `0xAEC085E5A5CE8d96A7bDd3eB3A62445d4f6CE703` |
+| uniswap_v3 | WETH/VVV | 10000 | 1,038,663 | 62.958839 | 67995490 | `0x1D2bdB7117a5A7D7fE4c1d95681a92e4Df13bB69` |
+| aerodrome | USDC/SEND | 3000 | 1,033,485 | 90.976866 | 67995490 | `0x69bc1d350fE13F499c6AedEd2C5eA9471b2a599A` |
+| uniswap_v3 | USDC/VVV | 3000 | 1,031,342 | 0.044660 | 67995490 | `0x67A11022B7B6ed66f81233F6C8Ed6e48F7826530` |
+| aerodrome_slipstream | USDC/cbBTC | 496 | 1,029,103 | 0.000021 | 67995490 | `0x4e962BB3889Bf030368F56810A9c96B83CB3E778` |
+| uniswap_v2 | WETH/USDC | 3000 | 1,027,852 | 1,418.140641 | 67995490 | `0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C` |
+| uniswap_v3 | CLANKER/WETH | 10000 | 912,671 | 0.005744 | 67995490 | `0xC1a6FBeDAe68E1472DbB91FE29B51F7a0Bd44F97` |
+| aerodrome_slipstream | WETH/ZEN | 1500 | 857,731 | 433.412075 | 67995490 | `0x0392B12a1cEb0cd13af5Ea448CF5586EA609852D` |
+| aerodrome_slipstream | cbBTC/ZEN | 2500 | 810,688 | 14,439.805819 | 67995490 | `0x47f9e291bb766Fc307Ad7BBa4f29f3Eab6A97101` |
+| uniswap_v3 | WETH/AERO | 3000 | 749,080 | 4,623.134888 | 67995490 | `0x3d5D143381916280ff91407FeBEB52f2b60f33Cf` |
+| uniswap_v3 | WETH/doginme | 10000 | 740,766 | 31,596,977.348257 | 67995490 | `0xADE9BcD4b968EE26Bed102dd43A55f6A8c2416df` |
+| pancakeswap_v3 | USDC/cbBTC | 100 | 704,913 | 0.000021 | 67995490 | `0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df` |
+| uniswap_v3 | XDP/USDC | 100 | 693,429 | 0.013168 | 67995490 | `0x2dF380544B88AdB3ad0A94100dcC45fd705aAE2d` |
+| uniswap_v3 | WETH/BRETT | 10000 | 671,006 | 507,243.336922 | 67995490 | `0xBA3F945812a83471d709BCe9C3CA699A19FB46f7` |
+| aerodrome | USDC/NOCK | 3000 | 658,681 | 80.338050 | 67995490 | `0x85f1Aa3a70fEdd1C52705c15BAEd143e675CD626` |
+| uniswap_v3 | WETH/TOSHI | 10000 | 653,974 | 21,414,031.573381 | 67995490 | `0x4b0Aaf3EBb163dd45F663b38b6d93f6093EBC2d3` |
+| uniswap_v3 | DRB/WETH | 10000 | 653,337 | 0.000000 | 67995490 | `0x5116773e18A9C7bB03EBB961b38678E45E238923` |
+| pancakeswap_v3 | QUID/USDC | 100 | 640,347 | 0.037055 | 67995490 | `0x07C4bc0F5fb6Cb069124DF3e1aE0B8fD8148ccC4` |
+| pancakeswap_v3 | ELSA/USDC | 100 | 619,888 | 0.100470 | 67995490 | `0x83f3ACa29Bc79B048B99C56013475570acc97ccF` |
+| uniswap_v3 | JITOSOL/cbBTC | 100 | 619,758 | 0.001649 | 67995490 | `0xe2B8c33AE97658ceaD06AfD47c7F3857e5851871` |
+| aerodrome_slipstream | USDC/SAPIEN | 4550 | 614,461 | 31.247733 | 67995490 | `0x80Cc08712Aa61cE9dc7604F9cE7560A25094B862` |
+| uniswap_v3 | WETH/MORPHO | 3000 | 482,990 | 1,173.453447 | 67995490 | `0x2F42Df4aF5312B492E9d7F7b2110D9c7bf2D9e4F` |
+| aerodrome | WETH/wstETH | 3000 | 479,262 | 0.801173 | 67995490 | `0xA6385c73961dd9C58db2EF0c4EB98cE4B60651e8` |
+| uniswap_v2 | WETH/KEYCAT | 3000 | 468,027 | 4,418,987.137213 | 67995490 | `0x377FeeeD4820B3B28D1ab429509e7A0789824fCA` |
+| uniswap_v3 | TIG/USDC | 10000 | 465,421 | 0.266881 | 67995490 | `0x5280d5E63b416277d0F81FAe54Bb1e0444cAbDAA` |
+| aerodrome | WETH/USDC | 3000 | 453,284 | 1,422.680819 | 67995490 | `0xcDAC0d6c6C59727a65F871236188350531885C43` |
+| uniswap_v3 | FLOCK/USDC | 3000 | 439,155 | 0.024308 | 67995490 | `0x7AF45dfaF2fDEA139B2295f37fFea2E16e6Fd8BA` |
+| aerodrome_slipstream | USDC/USDT | 8 | 435,548 | 1.001915 | 67995490 | `0xa41Bc0AFfbA7Fd420d186b84899d7ab2aC57fcD1` |
+| pancakeswap_v3 | WETH/USDC | 500 | 424,724 | 1,421.631635 | 67995490 | `0xB775272E537cc670C65DC852908aD47015244EaF` |
+| aerodrome_slipstream | WETH/BRETT | 4058 | 423,440 | 509,884.368445 | 67995490 | `0x4e829F8A5213c42535AB84AA40BD4aDCCE9cBa02` |
+| aerodrome | WETH/AERO | 10000 | 404,719 | 4,603.180630 | 67995490 | `0x7f670f78B17dEC44d5Ef68a48740b6f8849cc2e6` |
+| uniswap_v3 | WETH/UNI | 10000 | 353,283 | 369.891541 | 67995490 | `0xAb365f161Dd501473a1ff0D2ef0dCE94E7398839` |
+| uniswap_v3 | WETH/cbZEC | 10000 | 345,927 | 1.887472 | 67995490 | `0x00278697f1264852eF465b6CAC9183639db22AA7` |
+| aerodrome | USDC/MAI (stable) | 3000 | 329,686 | 1.349301 | 67995490 | `0x2a1463CeBE85315224c536AfD389b381B43F3206` |
+| aerodrome_slipstream | AERO/cbBTC | 1025 | 319,314 | 0.000006 | 67995490 | `0xdFe5F275020def30993f042174Fc2D335678b626` |
+| aerodrome | AWE/USDC | 3000 | 312,686 | 0.040656 | 67995490 | `0xcb7f520d18141E36956fE0b3A6Bc3D4F11245521` |
+| uniswap_v3 | USDC/USDT | 100 | 310,723 | 1.002011 | 67995490 | `0xD56da2B74bA826f19015E6B7Dd9Dae1903E85DA1` |
+| aerodrome | WETH/SPX | 10000 | 296,244 | 5,607.852838 | 67995490 | `0xe96a4E9EA3a2C6Db214174738a19Eb7Dbb8A3069` |
+| uniswap_v3 | WETH/DEGEN | 3000 | 285,460 | 2,742,036.598143 | 67995490 | `0xc9034c3E7F58003E6ae0C8438e7c8f4598d5ACAA` |
+| aerodrome_slipstream | WETH/VVV | 2838 | 277,798 | 63.418693 | 67995490 | `0x7eC6C9D993D9832Aa654593f2Dbc21303650Bc6c` |
+| aerodrome | USDC/TALNT | 3000 | 256,987 | 31.216916 | 67995490 | `0x58d93b2276043557425FfCC6f31b5DBc9DDA0862` |
+| aerodrome | DOLA/USDC (stable) | 3000 | 252,765 | 0.700567 | 67995490 | `0xf213F2D02837012dC0236cC105061e121bB03e37` |
+| aerodrome_slipstream | SPS/USDC | 3000 | 252,453 | 0.002813 | 67995490 | `0x726962F81eE8eFdC83266858B5bCf2146713A8Cf` |
 
 ## Recherche d'opportunités
-- Cycles : 22101 ; routes examinées : 254736126 ; candidats optimisés : 550636 ; net attendu > 0 : 103 ; dernier cycle 1216.9 ms
-- Rejets (moteur) : {'spread_below_threshold': 246060781, 'liquidity_below_min': 5664198, 'negative_expected_net': 550533, 'borrow_bound_too_small': 108765, 'cycle_budget_exhausted': 22154}
-- Enregistrements de la session : 384400 ; net attendu > 0 : 103 ; simulés (eth_call de la vraie tx) : 15 (ok 10, échec 5) ; étiquettes ghost N+1 : 5/10 positives
-- Décisions : {'REJECTED': 384400} ; motifs de rejet : {'below_safety_margin': 76, 'negative_expected_net': 384297, 'p_lower_below_threshold': 103, 'sim_below_estimate': 4, 'simulated_net_nonpositive': 3, 'simulation_failed': 5, 'stale_data': 18}
+- Cycles : 22605 ; routes examinées : 260545230 ; candidats optimisés : 556844 ; net attendu > 0 : 103 ; dernier cycle 1506.1 ms
+- Rejets (moteur) : {'spread_below_threshold': 251739031, 'liquidity_below_min': 5734934, 'negative_expected_net': 556741, 'borrow_bound_too_small': 109269, 'cycle_budget_exhausted': 22980}
+- Enregistrements de la session : 384430 ; net attendu > 0 : 103 ; simulés (eth_call de la vraie tx) : 15 (ok 10, échec 5) ; étiquettes ghost N+1 : 5/10 positives
+- Décisions : {'REJECTED': 384430} ; motifs de rejet : {'below_safety_margin': 76, 'negative_expected_net': 384327, 'p_lower_below_threshold': 103, 'sim_below_estimate': 4, 'simulated_net_nonpositive': 3, 'simulation_failed': 5, 'stale_data': 18}
 
 ## Meilleures opportunités de la session (net attendu, toutes charges déduites)
 
