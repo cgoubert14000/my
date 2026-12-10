@@ -1,4 +1,4 @@
-# Sessions de marché réel — base (généré 2026-12-10T17:52:46Z)
+# Sessions de marché réel — base (généré 2026-12-10T18:13:54Z)
 
 Chaque ligne vient du rapport final de la session (`ghost_<chain>_<run>.json`) ; la session en cours vient de `latest_<chain>.json`.
 Aucune transaction n'a été signée : « simulées » = eth_call du contrat sur l'état réel ; « ghost N+1 » = re-simulation au bloc suivant.
@@ -256,7 +256,8 @@ Aucune transaction n'a été signée : « simulées » = eth_call du contrat sur
 | [48439526012](https://github.com/cgoubert14000/my/actions/runs/48439526012) | 2026-12-10T06:14:50+00:00 | 330 | 19844 | 388 / 231 / 11514 | 889 | 16024 | 28 | 2 / 0 | 0 / 2 | 9226 / 24.5 % | FIABILITÉ INSUFFISANTE |
 | [48485973822](https://github.com/cgoubert14000/my/actions/runs/48485973822) | 2026-12-10T12:02:45+00:00 | 330 | 29154 | 388 / 231 / 11476 | 1928 | 8780 | 0 | 0 / 0 | 0 / 0 | 9226 / 24.5 % | FIABILITÉ INSUFFISANTE |
 | [48541708756](https://github.com/cgoubert14000/my/actions/runs/48541708756) | 2026-12-10T17:52:35+00:00 | 330 | 13415 | 389 / 231 / 11478 | 670 | 32902 | 9 | 1 / 0 | 0 / 1 | 9227 / 24.5 % | FIABILITÉ INSUFFISANTE |
+| [48609710194](https://github.com/cgoubert14000/my/actions/runs/48609710194) | 2026-12-10T18:13:53+00:00 | 3 | 263 | 385 / 229 / 11316 | 0 | 0 | 0 | 0 / 0 | 0 / 0 | 9227 / 24.5 % | FIABILITÉ INSUFFISANTE |
 
-**Totaux** : 81082 min, 4074990 blocs, 175202047 candidats, 200563 à net attendu > 0, 8070 simulations réussies / 5816 échouées, 2310/9242 étiquettes N+1 positives.
+**Totaux** : 81085 min, 4075253 blocs, 175202047 candidats, 200563 à net attendu > 0, 8070 simulations réussies / 5816 échouées, 2310/9242 étiquettes N+1 positives.
 
 Décision de maturité : elle n'est jamais prise sur cette table mais par le moteur (≥ 30 observations par segment, borne inférieure ≥ 75 %) ; tant que le statut est APPRENTISSAGE / FIABILITÉ INSUFFISANTE, aucun passage en réel n'est proposé.
